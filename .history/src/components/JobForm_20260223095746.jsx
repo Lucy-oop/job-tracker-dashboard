@@ -1,0 +1,78 @@
+import { useState } from "react";
+import { CheckCircle2, Form } from "lucide-react";
+import PrimaryButton from "./PrimaryButton";
+import GhostButton from "./GhostButton";
+
+const STATUS_ORDER = ["Applied","Interview","Offer","Rejected"];
+
+ function clampDate(iso){
+    if(!iso) return "";
+    return iso.slice(0,10);
+}
+
+function makeId(){
+    return Math.random().toString(16).slice(2) + Date.now().toString(16);
+}
+
+export default function JobForm({ initial, onCancel, onSave}) {
+    const [company, setCompany] = useState(initial?.company ?? "");
+    const [role, setRole] = useState(initial?.role ?? "");
+    const [status, setStatus] = useState(initial?.status ?? "Applied");
+    const [date, setDate] = useState(clampDate(initial?.date ?? new Date().toISOString()));
+    
+
+    return (
+        <form className="space-y-4 ">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Company
+                    </label>
+                    <input type="text" className="w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black/10" />
+                </div>
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Role
+                    </label>
+                    <input type="text" className="w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black/10"/>
+                </div>
+            </div>
+
+                   {/* Status + Date + Location */}
+
+            <div grid grid-cols-1 md:grid-cols-3 gap-4>
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block"> Status</label>
+                    <select className="w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black/10"></select>
+                </div>
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Date
+                    </label>
+                    <input type="date" className="w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black/10"/>
+
+                </div>
+
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Location
+                    </label>
+                    <input type="text" className="w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black/10"/>
+                </div>
+            </div>
+
+            <div>
+                <label className="text-sm font-medium text-black/70 mb-1 block">
+                Notes (optional)</label>
+                <textarea  className="w-full rounded-xl border border-black/10 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
+                <GhostButton>Cancel</GhostButton>
+                <PrimaryButton><CheckCircle2 className="h-4 w-4" /> Save Job</PrimaryButton>
+            </div>
+
+        </form>
+    )
+}

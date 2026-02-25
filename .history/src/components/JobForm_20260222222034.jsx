@@ -1,0 +1,61 @@
+import { CheckCircle2, Form } from "lucide-react";
+import PrimaryButton from "./PrimaryButton";
+import GhostButton from "./GhostButton";
+
+export default function JobForm({ initial, onCancel, onSave}) {
+
+    return (
+        <form className="space-y-4 ">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Company
+                    </label>
+                    <input type="text" className="w-full" />
+                </div>
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Role
+                    </label>
+                    <input type="text" />
+                </div>
+            </div>
+
+                   {/* Status + Date + Location */}
+
+            <div grid grid-cols-1 md:grid-cols-3 gap-4>
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block"> Status</label>
+                    <select></select>
+                </div>
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Date
+                    </label>
+                    <input type="date" />
+
+                </div>
+
+                <div>
+                    <label className="text-sm font-medium text-black/70 mb-1 block">
+                        Location
+                    </label>
+                    <input type="text" />
+                </div>
+            </div>
+
+            <div>
+                <label className="text-sm font-medium text-black/70 mb-1 block">
+                Notes (optional)</label>
+                <textarea />
+            </div>
+
+            <div>
+                <GhostButton>Cancel</GhostButton>
+                <PrimaryButton><CheckCircle2 /> Save Job</PrimaryButton>
+            </div>
+
+        </form>
+    )
+}

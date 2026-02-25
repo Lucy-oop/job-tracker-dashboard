@@ -1,0 +1,45 @@
+import { motion } from "framer-motion";
+import { XCircle } from "lucide-react";
+import IconButton from "./IconButton";
+
+export default function JobModal({
+    open,
+    title,
+    children,
+    onClose
+}) {
+    if (!open) return null;
+
+    return(
+        <div className="fixed inset-0 z-50">
+            <div className="abosolute inset-0 bg-black/30"
+            onClick={onClose} aria-hidden />
+
+            <div className="abosolute inset-0 p-4 grid- place-items-center">
+                <motion.div 
+                initial={{ opacity:0,y:8 ,scale:0.98 }}
+                animate>
+                    {/* Header */}
+                    <div>
+                        <div>
+                            <div className="text-lg font-semibold tracking-tight">{title}</div>
+                            <div className="text-sm text-black/60">
+                             Keep it simple — recruiters love clean CRUD + filters.
+                            </div>
+                        </div>
+
+                        <IconButton title="Close" onClick={onClose}>
+                            <XCircle className="h-5 w-5" />
+                        </IconButton>
+                    </div>
+
+                    <div className="p-4 md:p-6">
+                        {children}
+                    </div>
+                </motion.div>
+            </div>
+
+
+        </div>
+    )
+}

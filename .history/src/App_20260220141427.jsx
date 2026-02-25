@@ -1,0 +1,63 @@
+import { useState } from 'react'
+import './App.css'
+import Header from './components/Header'
+import Stats from './components/Stats'
+import FilterBar from './components/FilterBar'
+import JobCard from './components/JobCard'
+
+
+function App() {
+  const [job,SetJob] = useState([
+       {
+      id: "1",
+      company: "Stripe",
+      role: "Frontend Engineer",
+      status: "Interview",
+      date: "2026-02-01",
+      location: "Remote",
+      notes: "Take-home submitted. Waiting on next round.",
+    },
+    {
+      id: "2",
+      company: "Shopify",
+      role: "UI Engineer",
+      status: "Applied",
+      date: "2026-02-05",
+      location: "Bangkok",
+      notes: "Referred by a friend.",
+    },
+  ])
+
+  const [query,setQuery] = useState("");
+  const [statusFilter ,setStatusFilter] = useState("All");
+
+  
+
+
+  const [stats,SetStats] = useState({
+    total: 24,
+    Applied: 10,
+    interview: 5,
+    Offer:2,
+  });
+
+
+  return (
+    <>
+    <Header />
+    <Stats  stats={stats}/>
+    <FilterBar  />
+    <JobCard 
+    key={job.id}
+    job={job}
+    onEdit={openEdit}
+    onDelete={deleteJob}
+
+    />
+   
+  
+    </>
+  )
+}
+
+export default App

@@ -1,0 +1,19 @@
+import { Search, Plus } from "lucide-react";
+import PrimaryButton from "./PrimaryButton";
+
+const COLORS = {
+  applied: "#A3CCDA",
+  interview: "#F8F7BA",
+  offer: "#BDE3C3",
+  rejected: "#F5D2D2",
+};
+const STATUS_ORDER = ["Applied","Interview","Offer","Rejected"];
+
+export default function FilterBar({
+    query,
+    setQuer
+}){
+    return( <>
+    hi
+    </>);
+}

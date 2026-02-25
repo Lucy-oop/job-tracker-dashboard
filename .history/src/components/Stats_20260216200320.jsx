@@ -1,0 +1,57 @@
+import { Briefcase,Filter,CheckCircle2,Clock } from "lucide-react";
+
+const COLORS = {
+    applied: "#A3CCDA",
+  interview: "#F8F7BA",
+  offer: "#BDE3C3",
+  rejected: "#F5D2D2",
+
+};
+ function StatCard({ title,value,icon,bg}) {
+    const IconComponent = icon;
+    return (
+        <div>
+            <div style={{backgroundColor:bg
+            }}> <IconComponent /></div>
+            <div>
+                {title}
+                {value}
+            </div>
+
+        </div>
+    )
+ }
+
+ export default function Stats({ stats }) {
+    return (
+        <section>
+            <div>
+                <div><Clock /></div>
+                <div>
+                    <div>Total</div>
+                    <div>{stats.total}</div></div>
+            </div>
+            {/* end total*/}
+           
+           <StatCard 
+           title="Applied"
+           value={stats.Applied}
+           icon={Briefcase}
+           bg={COLORS.applied}/>
+
+           <StatCard 
+           title="Interview"
+           value={stats.interview}
+           icon={F}
+           bg={COLORS.applied}/>
+
+           <StatCard 
+           title="Applied"
+           value={stats.Applied}
+           icon={Briefcase}
+           bg={COLORS.applied}/>
+
+
+        </section>
+    )
+ }
