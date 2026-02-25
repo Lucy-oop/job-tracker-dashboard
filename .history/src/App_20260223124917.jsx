@@ -1,0 +1,140 @@
+import { useMemo, useState } from 'react'
+import './App.css'
+
+import Header from './components/Header'
+import Stats from './components/Stats'
+import FilterBar from './components/FilterBar'
+import JobCard from './components/JobCard'
+import JobModal from './components/JobModal'
+import JobForm from './components/JobForm'
+
+
+function App() {
+  const [jobs, SetJobs] = useState([
+    {
+      id: "1",
+      company: "Stripe",
+      role: "Frontend Engineer",
+      status: "Interview",
+      date: "2026-02-01",
+      location: "Remote",
+      notes: "Take-home submitted. Waiting on next round.",
+    },
+    {
+      id: "2",
+      company: "Shopify",
+      role: "UI Engineer",
+      status: "Applied",
+      date: "2026-02-05",
+      location: "Bangkok",
+      notes: "Referred by a friend.",
+    },
+  ])
+
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  //modal state
+  const [modalOpen,setModalOpen] = useState("");
+  const [editing,setEditing] = useState(null);
+
+  function openAdd(){
+    setEditing(null);
+    setModalOpen(true);
+  }
+
+  function openEdit(job) {
+    setEditing(job);
+    setModalOpen(true);
+  }
+
+  function deleteJob(id) {
+    SetJobs((prev) => prev.filter((j) => j.id !== id));
+  }
+
+  function saveJob(job){
+    SetJobs((prev)=> {
+      const exists = prev.some((p) => p.id === job.id);
+
+      if(!exists) return [job,...prev];
+      return prev.map((p)=> (p.id === job.id ? job : p))
+    });
+
+    setModalOpen(false);
+    setEditing(null);
+
+  }
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return jobs
+      .filter((j) => (statusFilter === "All" ? true : j.status === statusFilter))
+      .filter((j) => {
+        if (!q) return true;
+        return (
+          j.company.toLowerCase().includes(q) ||
+          j.role.toLowerCase().includes(q) ||
+          (j.location || "").toLowerCase().includes(q)
+        )
+      });
+  }, [jobs, query, statusFilter]);
+
+
+const stats = useMemo (()=> {
+
+  const base = {
+    total: jobs.length,
+    Applied: 0,
+    Interview: 0,
+    Offer: 0,
+    Rejected: 0
+};
+ for(const j of jobs)
+  
+
+
+},[jobs]);
+
+  return (
+    <>
+      <Header onAddJob={openAdd} />
+      <div>
+        <Stats stats={stats} />
+
+        <FilterBar
+          query={query}
+          setQuery={setQuery}
+          statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter}
+          filteredCount={filtered.length}
+          onAdd={() => console.log("Add job")} />
+
+        <section>
+          {filtered.map((job) => (
+            <JobCard
+              key={job.id}
+              job={job}
+              onEdit={openEdit}
+              onDelete={deleteJob}
+
+            />
+          ))}
+
+        </section>
+
+        <JobModal open={modalOpen}
+        title={editing ? "Edit Job" : "Add Job"}
+        onClose={()=> setModalOpen(false)}>
+          <JobForm  
+          initial={editing}
+          onCancel={()=> setModalOpen(false)}
+          onSave={saveJob}/>
+        </JobModal>
+
+
+
+      </div>
+    </>
+  )
+}
+
+export default App

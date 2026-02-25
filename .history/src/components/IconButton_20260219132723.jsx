@@ -1,0 +1,19 @@
+export default function IconButton({
+    title,
+    children,
+    tone = "neutral",
+    className = "",
+    ...props
+}) {
+    const toneClass =
+    tone === "danger" ? "hover:bg-red-50" : 
+    tone === "primary" ? "hover:bg-black/5" :
+    "hover:bg-black/5";
+
+    return (
+        <button
+        className="">
+            {children}
+        </button>
+    )
+}

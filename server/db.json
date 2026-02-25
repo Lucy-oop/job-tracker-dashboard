@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "id": "52ab8df523b2719c93e20f86",
+      "company": "Roboto",
+      "role": "Vibe Coder",
+      "status": "Applied",
+      "date": "2026-02-24",
+      "location": "Bangkok",
+      "notes": ""
+    },
+    {
+      "id": "3e31bdb8bd7ad19c922515f8",
+      "company": "Quailty kids",
+      "role": "Frontend Developer",
+      "status": "Interview",
+      "date": "2026-02-25",
+      "location": "Remote",
+      "notes": ""
+    }
+  ]
+}

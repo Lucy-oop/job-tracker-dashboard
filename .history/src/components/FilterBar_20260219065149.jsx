@@ -1,0 +1,46 @@
+import { Search, Plus } from "lucide-react";
+import PrimaryButton from "./PrimaryButton";
+
+const COLORS = {
+    applied: "#A3CCDA",
+    interview: "#F8F7BA",
+    offer: "#BDE3C3",
+    rejected: "#F5D2D2",
+};
+const STATUS_ORDER = ["Applied", "Interview", "Offer", "Rejected"];
+
+export default function FilterBar({
+    query,
+    setQuery,
+    statusFilter,
+    setStatusFilter,
+    filteredCount,
+    onAdd,
+}) {
+    return (
+        <section>
+            <div>
+              <div>
+
+                    <div>
+                        <Search />
+                        <input
+                            value={query}
+                            placeholder="Search company,role,or location..."
+                            onChange={(e) => setQuery(e.target.value)}
+                        />
+                    </div>
+
+                    <div>
+                        <select 
+                        value={statusFilter}
+                        onChange={(e)=> setStatusFilter(e.target.value)} >
+                            <option
+
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </section>);
+}

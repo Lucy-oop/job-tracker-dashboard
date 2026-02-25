@@ -1,0 +1,35 @@
+import { Briefcase, Plus } from 'lucide-react'
+import 
+import React from 'react'
+
+const Header = () => {
+    return (
+
+        <header>
+            <div>
+
+                {/* logo & title */}
+                <div>
+                    <div>
+                        <Briefcase />
+                    </div>
+                    <div>
+                        <h1>Job Tracker DashBoard</h1>
+                        <p> React + Tailwind • CRUD • Filters • Responsive</p>
+                    </div>
+                </div>
+
+                {/* plus button */}
+                <div>
+                   
+                </div>
+
+
+            </div>
+
+
+        </header>
+    )
+}
+
+export default Header

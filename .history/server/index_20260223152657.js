@@ -1,0 +1,25 @@
+import express from "express";
+import cors from "cors";
+import fs from "fs/promises";
+import { z } from "zod";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const PORT = 4000;
+const DB_PATH = "./db.json";
+
+const StatusEnum = z.enum(["Applied","Interview","Offer","Rejected"]);
+
+const JobCreateSchema = z.object({
+    company: z.string().min(1),
+    role: z.string().min(1),
+    status: StatusEnum,
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    location: z.string().optional().default("Remote"),
+    notes: z.string().optional().default(""),
+
+});
+
+const JobPa

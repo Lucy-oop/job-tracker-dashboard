@@ -1,0 +1,57 @@
+import {motion} from "farmer-motion";
+import { Building2,Calendar,Briefcase,Pencil,Trash2 } from "lucide-react";
+import IconButton from "./IconButton";
+
+const COLORS = {
+  applied: "#A3CCDA",
+  interview: "#F8F7BA",
+  offer: "#BDE3C3",
+  rejected: "#F5D2D2",
+};
+ function pillStyle(status){
+    const hex = 
+    status === "Applied" ? COLORS.appiled 
+  : status === "Interview" ? COLORS.interview
+  : status === "Offer" ? COLORS.offer
+  : COLORS.rejected;
+
+  return {
+    backgroundColor: hex,
+    borderColor: "rgba(0,0,0,0.08)",
+  };
+
+ }
+
+  export default function JobCard({job,onEdit,onDelete}){
+
+    const statusColor = pillStyle(job.status);
+    
+    return (
+        <motion.div>
+            <div>
+                <div><Building2 /></div>
+
+                <div>
+                    <div>
+                        <div> 
+                            <div>{job.company}</div>
+                            <div>{job.role}</div>
+                        </div>
+
+                        <span>{job.status}</span>
+                    </div>
+
+                    <div>
+                        <span></span>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </motion.div>
+    )
+
+  }
+
+

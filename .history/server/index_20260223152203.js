@@ -1,0 +1,17 @@
+import express from "express";
+import cors from "cors";
+import fs from "fs/promises";
+import { z } from "zod";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const PORT = 4000;
+const DB_PATH = "./db.json";
+
+const StatusEnum = z.enum(["Applied","Interview","Offer","Rejected"]);
+
+const JobCreateSchema = z.object({
+    
+})

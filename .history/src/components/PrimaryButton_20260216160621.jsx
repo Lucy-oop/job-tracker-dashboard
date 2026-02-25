@@ -1,0 +1,15 @@
+export default function PrimaryButton({
+    className = "",
+    children,
+    disabled,
+    ...props
+}){
+    return (
+        <button disabled={disabled} 
+        {...props} 
+        className={`bg-yellow-100 text-2xl`}>
+            {children}
+
+        </button>
+    );
+}

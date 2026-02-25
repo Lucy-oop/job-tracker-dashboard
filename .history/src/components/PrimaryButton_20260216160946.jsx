@@ -1,0 +1,20 @@
+export default function PrimaryButton({
+    className = "",
+    children,
+    disabled,
+    ...props
+}) {
+    return (
+        <button disabled={disabled}
+            {...props}
+            className={`
+            inline-flex 
+            justify-center
+             items-center
+             gap-2
+        ${className}`}>
+            {children}
+
+        </button>
+    );
+}

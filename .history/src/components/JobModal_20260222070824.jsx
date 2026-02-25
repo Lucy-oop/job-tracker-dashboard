@@ -1,0 +1,18 @@
+import { motion } from "framer-motion";
+import { XCircle } from "lucide-react";
+import IconButton from "./IconButton";
+
+export default function JobModal({
+    open,
+    title,
+    children,
+    onClose
+}) {
+    if (!open)
+    return(
+        <div className="fixed inset-0 z-50">
+
+
+        </div>
+    )
+}

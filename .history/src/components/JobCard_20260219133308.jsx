@@ -1,0 +1,18 @@
+import {motion} from "farmer-motion";
+import { Building2,Calendar,Briefcase,Pencil,Trash2 } from "lucide-react";
+import IconButton from "./IconButton";
+
+const COLORS = {
+  applied: "#A3CCDA",
+  interview: "#F8F7BA",
+  offer: "#BDE3C3",
+  rejected: "#F5D2D2",
+};
+ function pillStyle(status){
+    const hex = 
+    status === "Applied" ? COLORS.appiled 
+  : status 
+
+ }
+
+
